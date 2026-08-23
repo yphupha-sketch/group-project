@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Admin - Manage Products</title>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="soapstore">soap store</a>
+        <nav>
+            <a href="product.html">store</a>
+            <span id="userisplay"><a href="login.html">login</a></span>
+        </nav>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="admin.html">Dashboard</a>
+            <a href="admin-products.html" class="active">Products</a>
+            <a href="admin-orders.html">Orders</a>
+            <a href="admin-customers.html">Customers</a>
+        </aside>
+
+        <main class="content">
+            <h1>Manage Products</h1>
+
+            <div class="toolbar-row">
+                <input type="text" placeholder="Product name">
+                <input type="number" placeholder="Price" style="width:90px;">
+                <input type="number" placeholder="Stock" style="width:80px;">
+                <button type="button">Add Product</button>
+            </div>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Calla Lily Gold Soap</td>
+                        <td>Handmade Soap</td>
+                        <td>&#3647;120</td>
+                        <td>120</td>
+                        <td>
+                            <button type="button" class="outline btn-small">Edit</button>
+                            <button type="button" class="btn-small">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Calla Lily Classic</td>
+                        <td>Handmade Soap</td>
+                        <td>&#3647;90</td>
+                        <td>80</td>
+                        <td>
+                            <button type="button" class="outline btn-small">Edit</button>
+                            <button type="button" class="btn-small">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Dawn Soap</td>
+                        <td>Bath &amp; Body</td>
+                        <td>&#3647;150</td>
+                        <td>15</td>
+                        <td>
+                            <button type="button" class="outline btn-small">Edit</button>
+                            <button type="button" class="btn-small">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Calla Lily Gift Set</td>
+                        <td>Gift Set</td>
+                        <td>&#3647;350</td>
+                        <td>25</td>
+                        <td>
+                            <button type="button" class="outline btn-small">Edit</button>
+                            <button type="button" class="btn-small">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+
+</body>
+</html>

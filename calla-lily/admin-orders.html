@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Admin - Manage Orders</title>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="soapstore">soap store</a>
+        <nav>
+            <a href="product.html">store</a>
+            <span id="userisplay"><a href="login.html">login</a></span>
+        </nav>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="admin.html">Dashboard</a>
+            <a href="admin-products.html">Products</a>
+            <a href="admin-orders.html" class="active">Orders</a>
+            <a href="admin-customers.html">Customers</a>
+        </aside>
+
+        <main class="content">
+            <h1>Manage Orders</h1>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#1001</td>
+                        <td>Somchai J.</td>
+                        <td>2026-08-20</td>
+                        <td>&#3647;240</td>
+                        <td><span class="status status-delivered">delivered</span></td>
+                        <td><button type="button" class="outline btn-small">View</button></td>
+                    </tr>
+                    <tr>
+                        <td>#1002</td>
+                        <td>Kannika P.</td>
+                        <td>2026-08-21</td>
+                        <td>&#3647;90</td>
+                        <td><span class="status status-shipped">shipped</span></td>
+                        <td><button type="button" class="outline btn-small">View</button></td>
+                    </tr>
+                    <tr>
+                        <td>#1003</td>
+                        <td>Anucha T.</td>
+                        <td>2026-08-22</td>
+                        <td>&#3647;150</td>
+                        <td><span class="status status-paid">paid</span></td>
+                        <td><button type="button" class="outline btn-small">View</button></td>
+                    </tr>
+                    <tr>
+                        <td>#1004</td>
+                        <td>Preeya S.</td>
+                        <td>2026-08-23</td>
+                        <td>&#3647;350</td>
+                        <td><span class="status status-pending">pending</span></td>
+                        <td><button type="button" class="outline btn-small">View</button></td>
+                    </tr>
+                    <tr>
+                        <td>#1005</td>
+                        <td>Nattapong K.</td>
+                        <td>2026-08-23</td>
+                        <td>&#3647;210</td>
+                        <td><span class="status status-cancelled">cancelled</span></td>
+                        <td><button type="button" class="outline btn-small">View</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+
+</body>
+</html>

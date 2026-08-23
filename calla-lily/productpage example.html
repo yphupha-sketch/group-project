@@ -482,3 +482,90 @@
     </footer>
 </body>
 </html>
+<!--
+====================================================================
+HOW THE TOOLBAR SELECTABLE OPTIONS WORK (Category + Sorting)
+====================================================================
+
+1) THE HTML - <select> and <option> (lines 353-366 above)
+
+   <select>  = creates a DROPDOWN box (click it -> list opens)
+   <option>  = ONE selectable choice inside the dropdown
+   The FIRST <option> is what shows by default before user clicks.
+
+   Category filter example:
+   <select>                        <-- dropdown #1
+       <option>All Categories</option>   <-- shown first (default)
+       <option>Handmade Soap</option>    <-- user can pick this
+       <option>Gift Set</option>
+       <option>Bath &amp; Body</option>
+   </select>
+
+   Sorting dropdown works exactly the same way:
+   <select>
+       <option>Sort: Newest</option>
+       <option>Price: Low to High</option>
+       <option>Price: High to Low</option>
+   </select>
+
+   TIP: give every option a "value" so JavaScript can read it later:
+   <option value="all">All Categories</option>
+   <option value="soap">Handmade Soap</option>
+   <option value="low-high">Price: Low to High</option>
+
+2) THE CSS - .toolbar select (lines 106-111 above)
+
+   .toolbar select {
+       padding: 8px 12px;      <- space inside the box
+       border: 1px solid #ccc; <- thin gray border
+       border-radius: 4px;     <- rounded corners
+       background: #fff;       <- white background
+   }
+   Without this CSS the dropdown looks like plain unstyled browser UI.
+
+3) HOW TO ADD IT TO YOUR OWN product.html
+
+   Your file has two EMPTY divs right now:
+       <div class="catagory"></div>
+       <div class="sorting"></div>
+
+   Just put the <select> inside them:
+       <div class="catagory">
+           <select>
+               <option>All Categories</option>
+               <option>Handmade Soap</option>
+               <option>Gift Set</option>
+               <option>Bath &amp; Body</option>
+           </select>
+       </div>
+       <div class="sorting">
+           <select>
+               <option>Sort: Newest</option>
+               <option>Price: Low to High</option>
+               <option>Price: High to Low</option>
+           </select>
+       </div>
+
+   Then style them in style.css with the same rules as step 2,
+   or simply target:  .catagory select { ... }  /  .sorting select { ... }
+
+4) MAKING IT ACTUALLY FILTER/SORT (needs JavaScript)
+
+   Right now the dropdowns only LOOK selectable - picking an option
+   does nothing because this is static HTML. To make it real you need
+   a small script, for example:
+
+   <script>
+       const select = document.querySelector(".catagory select");
+       select.addEventListener("change", () => {
+           alert("User picked: " + select.value);
+           // later here: hide/show .product-card elements by category
+       });
+   </script>
+
+   Basic idea of real filtering:
+   - give each product card data-category="Handmade Soap"
+   - when user selects a category, loop all cards and set
+     card.style.display = "none" if category doesn't match.
+====================================================================
+-->
