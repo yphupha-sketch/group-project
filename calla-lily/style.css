@@ -13,7 +13,7 @@
 .containertop{
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+     position: relative
 }
 .containerbottom{
     display: flex;
@@ -21,100 +21,72 @@
     width: 100%;
     justify-content: center;
 }
-.callalily{
-    transform: translateX(-2.25rem);
+
+
+
+    
+
+.main-header{
+    border: 2px solid black;
 }
-
-
-
-
-main {
-    height: 1000px;
-    background-color: lightseagreen;
-}
-
-.main-container {
+.productlogocontainer{
     display: flex;
-    flex-direction: column;
     align-items: center;
+    justify-content: center; 
+    margin: 0 auto ;
 }
-
-.main-item-1 {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: antiquewhite;
-    width: 90%;
-    height: 200px;
-    margin: 20px;
+.productlogo{
+    width: 100px;
+    height: auto;
+  align-self: center;
 }
-
-.main-item-2 {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: antiquewhite;
-    width: 90%;
-    height: 200px;
-    margin: 20px;
+.shipping1{
+  text-decoration: none;
+   position: absolute; left: 0;
+    width: 100%;
 }
-
-.main-item-3 {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: antiquewhite;
-    width: 90%;
-    height: 200px;
-    margin: 20px;
+ .nav {
+    position: absolute;
+     right: 0;
 }
-
-.main-item-4 {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: antiquewhite;
-    width: 90%;
-    height: 200px;
-    margin: 20px;
-}
-
-
-footer {
-    display: flex;
-    flex-direction: column;
-    background-color: black;
-    color: whitesmoke;
-}
-
-.footer-link {
-    display: flex;
-    justify-content: space-around;
-
-}
-
-.footer-bottom {
-    display: flex;
-    background-color: black;
-    margin: 30px;
-}
-
-.social-links {
-    display: flex;
-    list-style: none;
-    padding: 0;
-}
-
-.social-links li {
-    margin: 10px 0;
-}
-
-.social-links a {
+.nav a
+{
     text-decoration: none;
-    color: #333;
-    font-size: 18px;
+    color: black;
+    padding: 10px;
+    font-size: 20px;
+}
+.nav a:hover{
+    color: grey;
+}
+.shipping{
+    text-decoration: none;
+    color: black;
+    padding: 10px;
+    font-size: 20px;
+}
+.shipping:hover{
+    color: grey;
 }
 
-.social-links a:hover {
-    color: #007bff;
+
+.footercontainer{
+    display: flex;
+    flex-direction: row;
+  
+    align-items: center;
+    width: 100%;
+    padding: 10px;
+    border: 2px solid black;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+}
+header{
+    position: sticky;
+    top: 0;
+}
+.footer-text{
+    text-align: center;
+    width: 100%;
 }
