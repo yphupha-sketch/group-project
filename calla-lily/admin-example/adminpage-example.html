@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Soap Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #1e1e1e;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: #2c3e50;
+            color: #fff;
+        }
+        .navbar .brand {
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+        .navbar nav a {
+            color: #cfd8dc;
+            text-decoration: none;
+            margin-left: 16px;
+        }
+        .navbar nav a:hover {
+            color: #fff;
+        }
+
+        .layout {
+            display: flex;
+            min-height: calc(100vh - 48px);
+        }
+
+        .sidebar {
+            width: 200px;
+            background: #34495e;
+            padding-top: 16px;
+        }
+        .sidebar a {
+            display: block;
+            color: #cfd8dc;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-left: 3px solid transparent;
+        }
+        .sidebar a.active,
+        .sidebar a:hover {
+            background: #2c3e50;
+            color: #fff;
+            border-left-color: #3498db;
+        }
+
+        .content {
+            flex: 1;
+            padding: 24px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        }
+        .card .label {
+            font-size: 13px;
+            color: #7f8c8d;
+        }
+        .card .value {
+            font-size: 26px;
+            font-weight: bold;
+            margin-top: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        }
+        th, td {
+            text-align: left;
+            padding: 10px 14px;
+            border-bottom: 1px solid #ecf0f1;
+            font-size: 14px;
+        }
+        th {
+            background: #ecf0f1;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-right: 4px;
+        }
+        .btn-primary {
+            background: #3498db;
+            color: #fff;
+        }
+        .btn-success {
+            background: #27ae60;
+            color: #fff;
+        }
+        .btn-danger {
+            background: #e74c3c;
+            color: #fff;
+        }
+        .btn-small {
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+
+        .status {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #fff;
+        }
+        .status.pending { background: #f39c12; }
+        .status.paid { background: #3498db; }
+        .status.shipped { background: #9b59b6; }
+        .status.delivered { background: #27ae60; }
+        .status.cancelled { background: #e74c3c; }
+
+        .panel {
+            display: none;
+        }
+        .panel.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="brand">Soap Store</a>
+        <nav>
+            <a href="../index.html">Store</a>
+            <a href="#">Admin</a>
+        </nav>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="#" data-panel="dashboard" class="active">Dashboard</a>
+            <a href="#" data-panel="products">Products</a>
+            <a href="#" data-panel="orders">Orders</a>
+            <a href="#" data-panel="customers">Customers</a>
+        </aside>
+
+        <main class="content">
+            <section id="panel-dashboard" class="panel active">
+                <h1>Dashboard</h1>
+                <div class="cards">
+                    <div class="card">
+                        <div class="label">Total Revenue</div>
+                        <div class="value" id="statRevenue">$0</div>
+                    </div>
+                    <div class="card">
+                        <div class="label">Total Orders</div>
+                        <div class="value" id="statOrders">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="label">Products</div>
+                        <div class="value" id="statProducts">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="label">Customers</div>
+                        <div class="value" id="statCustomers">0</div>
+                    </div>
+                </div>
+                <h2 style="font-size:18px; margin-bottom:12px;">Recent Orders</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentOrders"></tbody>
+                </table>
+            </section>
+
+            <section id="panel-products" class="panel">
+                <h1>Manage Products</h1>
+                <div style="margin-bottom:12px;">
+                    <input id="productName" placeholder="Name" />
+                    <input id="productPrice" type="number" placeholder="Price" style="width:90px;" />
+                    <input id="productStock" type="number" placeholder="Stock" style="width:70px;" />
+                    <button class="btn btn-primary" onclick="addProduct()">Add Product</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productRows"></tbody>
+                </table>
+            </section>
+
+            <section id="panel-orders" class="panel">
+                <h1>Manage Orders</h1>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderRows"></tbody>
+                </table>
+            </section>
+
+            <section id="panel-customers" class="panel">
+                <h1>Manage Customers</h1>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Orders</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customerRows"></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        let products = [
+            { id: 1, name: "Lavender Soap", price: 4.5, stock: 120 },
+            { id: 2, name: "Charcoal Soap", price: 5.0, stock: 80 },
+            { id: 3, name: "Honey Oat Soap", price: 6.0, stock: 15 },
+            { id: 4, name: "Aloe Vera Soap", price: 4.0, stock: 200 }
+        ];
+
+        let orders = [
+            { id: "ORD-1001", customer: "John Doe", total: 18.0, status: "delivered" },
+            { id: "ORD-1002", customer: "Jane Smith", total: 9.0, status: "shipped" },
+            { id: "ORD-1003", customer: "Bob Brown", total: 24.5, status: "paid" },
+            { id: "ORD-1004", customer: "Alice White", total: 4.5, status: "pending" }
+        ];
+
+        let customers = [
+            { id: 1, name: "John Doe", email: "john@example.com", orders: 5 },
+            { id: 2, name: "Jane Smith", email: "jane@example.com", orders: 2 },
+            { id: 3, name: "Bob Brown", email: "bob@example.com", orders: 1 },
+            { id: 4, name: "Alice White", email: "alice@example.com", orders: 3 }
+        ];
+
+        function render() {
+            renderDashboard();
+            renderProducts();
+            renderOrders();
+            renderCustomers();
+        }
+
+        function renderDashboard() {
+            let revenue = orders.filter(o => o.status !== "cancelled").reduce((s, o) => s + o.total, 0);
+            document.getElementById("statRevenue").textContent = "$" + revenue.toFixed(2);
+            document.getElementById("statOrders").textContent = orders.length;
+            document.getElementById("statProducts").textContent = products.length;
+            document.getElementById("statCustomers").textContent = customers.length;
+
+            let recent = orders.slice(0, 5).map(o =>
+                "<tr><td>" + o.id + "</td><td>" + o.customer + "</td><td>$" + o.total.toFixed(2) +
+                "</td><td><span class='status " + o.status + "'>" + o.status + "</span></td></tr>"
+            ).join("");
+            document.getElementById("recentOrders").innerHTML = recent;
+        }
+
+        function renderProducts() {
+            document.getElementById("productRows").innerHTML = products.map(p =>
+                "<tr><td>" + p.id + "</td><td>" + p.name + "</td><td>$" + p.price.toFixed(2) +
+                "</td><td>" + p.stock + "</td><td>" +
+                "<button class='btn btn-danger btn-small' onclick='deleteProduct(" + p.id + ")'>Delete</button></td></tr>"
+            ).join("");
+        }
+
+        function addProduct() {
+            let name = document.getElementById("productName").value.trim();
+            let price = parseFloat(document.getElementById("productPrice").value);
+            let stock = parseInt(document.getElementById("productStock").value, 10);
+            if (!name || isNaN(price) || isNaN(stock)) return;
+            products.push({ id: products.length + 1, name: name, price: price, stock: stock });
+            document.getElementById("productName").value = "";
+            document.getElementById("productPrice").value = "";
+            document.getElementById("productStock").value = "";
+            render();
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            render();
+        }
+
+        function renderOrders() {
+            document.getElementById("orderRows").innerHTML = orders.map(o =>
+                "<tr><td>" + o.id + "</td><td>" + o.customer + "</td><td>$" + o.total.toFixed(2) +
+                "</td><td><span class='status " + o.status + "'>" + o.status + "</span></td><td>" +
+                "<select onchange='setOrderStatus(\"" + o.id + "\", this.value)'>" +
+                ["pending", "paid", "shipped", "delivered", "cancelled"].map(s =>
+                    "<option value='" + s + "'" + (o.status === s ? " selected" : "") + ">" + s + "</option>"
+                ).join("") +
+                "</select></td></tr>"
+            ).join("");
+        }
+
+        function setOrderStatus(id, status) {
+            orders.find(o => o.id === id).status = status;
+            render();
+        }
+
+        function renderCustomers() {
+            document.getElementById("customerRows").innerHTML = customers.map(c =>
+                "<tr><td>" + c.id + "</td><td>" + c.name + "</td><td>" + c.email +
+                "</td><td>" + c.orders + "</td></tr>"
+            ).join("");
+        }
+
+        document.querySelectorAll(".sidebar a").forEach(link => {
+            link.addEventListener("click", function (e) {
+                e.preventDefault();
+                document.querySelectorAll(".sidebar a").forEach(l => l.classList.remove("active"));
+                this.classList.add("active");
+                document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+                document.getElementById("panel-" + this.dataset.panel).classList.add("active");
+            });
+        });
+
+        render();
+    </script>
+</body>
+</html>

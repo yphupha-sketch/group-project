@@ -1,0 +1,571 @@
+<!--
+    PRODUCT PAGE (product listing) - what it should have:
+    1. Header: logo, language switcher (th/en), cart icon, user, about us
+    2. Page title "Our Products"
+    3. Toolbar: search box + category filter + sort (price/newest)
+    4. Product grid: cards with image, category, name, price, Add to Cart + Detail buttons
+    5. Footer: shop/help links, logo, copyright, social media links
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calla Lily - Products</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+        }
+
+        .main-header {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .containertop {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+        }
+
+        .containertop a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        .logo {
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav a {
+            font-size: 16px;
+        }
+
+        .nav a:hover {
+            color: lightseagreen;
+        }
+
+        .containerbottom {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            padding: 10px 0 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .callalily {
+            font-size: 28px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        main {
+            background-color: #f7f7f7;
+            padding-bottom: 40px;
+        }
+
+        .page-title {
+            text-align: center;
+            padding: 40px 0 10px;
+            font-size: 22px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 10px 0 30px;
+        }
+
+        .toolbar input[type="text"] {
+            padding: 8px 12px;
+            width: 260px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .toolbar select {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #fff;
+        }
+
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: #fff;
+            width: 250px;
+            border: 1px solid #e3e3e3;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-image {
+            height: 220px;
+            background-color: #f1f1f1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .product-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .product-category {
+            font-size: 12px;
+            color: lightseagreen;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .product-price {
+            font-size: 18px;
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .pagination-info {
+            text-align: center;
+            font-size: 14px;
+            color: #888;
+            padding: 25px 0 5px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0 30px;
+        }
+
+        .pagination a,
+        .pagination span {
+            min-width: 36px;
+            height: 36px;
+            padding: 0 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .pagination a:hover {
+            background-color: #e0f7f5;
+            border-color: lightseagreen;
+            color: lightseagreen;
+        }
+
+        .pagination .page-active {
+            background-color: lightseagreen;
+            border-color: lightseagreen;
+            color: #fff;
+            cursor: default;
+        }
+
+        .pagination .page-disabled {
+            color: #bbb;
+            cursor: not-allowed;
+        }
+
+        .pagination .page-gap {
+            border: none;
+            padding: 0 5px;
+            cursor: default;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-cart {
+            background-color: lightseagreen;
+            color: #fff;
+        }
+
+        .btn-cart:hover {
+            background-color: #0e8a82;
+        }
+
+        .btn-detail {
+            background-color: #fff;
+            color: lightseagreen;
+            border: 1px solid lightseagreen;
+        }
+
+        .btn-detail:hover {
+            background-color: #e0f7f5;
+        }
+
+        footer {
+            display: flex;
+            flex-direction: column;
+            background-color: #222;
+            color: whitesmoke;
+        }
+
+        .footer-link {
+            display: flex;
+            justify-content: space-around;
+            padding: 30px 40px;
+        }
+
+        .footer-link h4 {
+            margin-bottom: 10px;
+        }
+
+        .footer-link ul {
+            list-style: none;
+        }
+
+        .footer-link a {
+            text-decoration: none;
+            color: whitesmoke;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer-link a:hover {
+            color: lightseagreen;
+        }
+
+        .footer-link-center {
+            text-align: center;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-top: 1px solid #444;
+        }
+
+        .copyright {
+            font-size: 13px;
+        }
+
+        .social-links {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+
+        .social-links a {
+            text-decoration: none;
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .social-links a:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="containertop">
+            <div class="shipping1"><a class="shipping" href="#">th/en</a></div>
+            <div class="logo"><h1>LOGO</h1></div>
+            <div class="nav">
+                <a href="#" class="navlink1">&#128722;</a>
+                <a href="#" class="navlink2">user</a>
+                <a href="#" class="navlink3">about us</a>
+            </div>
+        </div>
+        <div class="containerbottom"><h1 class="callalily">calla lilly</h1></div>
+    </header>
+
+    <main>
+        <h2 class="page-title">Our Products</h2>
+
+        <div class="toolbar">
+            <input type="text" placeholder="Search products...">
+            <select>
+                <option>All Categories</option>
+                <option>Handmade Soap</option>
+                <option>Gift Set</option>
+                <option>Bath &amp; Body</option>
+            </select>
+            <select>
+                <option>Sort: Newest</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+            </select>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="img/calla-lily-gold-removebg-preview.png" alt="Calla Lily Gold Soap">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Handmade Soap</span>
+                    <h3 class="product-name">Calla Lily Gold Soap</h3>
+                    <p class="product-price">&#3647;120</p>
+                    <div class="product-buttons">
+                        <a href="#" class="btn btn-cart">Add to Cart</a>
+                        <a href="#" class="btn btn-detail">Detail</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="img/callalily.jpg" alt="Calla Lily Soap">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Handmade Soap</span>
+                    <h3 class="product-name">Calla Lily Classic</h3>
+                    <p class="product-price">&#3647;90</p>
+                    <div class="product-buttons">
+                        <a href="#" class="btn btn-cart">Add to Cart</a>
+                        <a href="#" class="btn btn-detail">Detail</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="img/DAWN (1).png" alt="Dawn Soap">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Bath &amp; Body</span>
+                    <h3 class="product-name">Dawn Soap</h3>
+                    <p class="product-price">&#3647;150</p>
+                    <div class="product-buttons">
+                        <a href="#" class="btn btn-cart">Add to Cart</a>
+                        <a href="#" class="btn btn-detail">Detail</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/logo-calla-lily.jpg" alt="Calla Lily Gift Set">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Gift Set</span>
+                    <h3 class="product-name">Calla Lily Gift Set</h3>
+                    <p class="product-price">&#3647;350</p>
+                    <div class="product-buttons">
+                        <a href="#" class="btn btn-cart">Add to Cart</a>
+                        <a href="#" class="btn btn-detail">Detail</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="pagination-info">Showing 1&#8211;4 of 40 products</p>
+
+        <div class="pagination">
+            <a href="#" class="page-disabled">&#171; Prev</a>
+            <span class="page-active">1</span>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">4</a>
+            <a href="#">5</a>
+            <span class="page-gap">...</span>
+            <a href="#">10</a>
+            <a href="#">Next &#187;</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-link">
+            <div class="footer-link-left">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">All Products</a></li>
+                    <li><a href="#">Handmade Soap</a></li>
+                    <li><a href="#">Gift Set</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                </ul>
+            </div>
+            <div class="footer-link-center">
+                <h4><a href="#">Calla Lily</a></h4>
+                <p><a href="#">Logo</a></p>
+            </div>
+            <div class="footer-link-right">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="copyright">&copy; 2026 Calla Lily Thailand</div>
+            <div class="social-network">
+                <ul class="social-links">
+                    <li><a href="https://www.facebook.com/" target="_blank">Facebook</a></li>
+                    <li><a href="https://www.instagram.com/" target="_blank">Instagram</a></li>
+                    <li><a href="https://www.linkedin.com/" target="_blank">LinkedIn</a></li>
+                    <li><a href="https://www.youtube.com/" target="_blank">YouTube</a></li>
+                    <li><a href="https://www.tiktok.com/" target="_blank">TikTok</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+<!--
+====================================================================
+HOW THE TOOLBAR SELECTABLE OPTIONS WORK (Category + Sorting)
+====================================================================
+
+1) THE HTML - <select> and <option> (lines 353-366 above)
+
+   <select>  = creates a DROPDOWN box (click it -> list opens)
+   <option>  = ONE selectable choice inside the dropdown
+   The FIRST <option> is what shows by default before user clicks.
+
+   Category filter example:
+   <select>                        <-- dropdown #1
+       <option>All Categories</option>   <-- shown first (default)
+       <option>Handmade Soap</option>    <-- user can pick this
+       <option>Gift Set</option>
+       <option>Bath &amp; Body</option>
+   </select>
+
+   Sorting dropdown works exactly the same way:
+   <select>
+       <option>Sort: Newest</option>
+       <option>Price: Low to High</option>
+       <option>Price: High to Low</option>
+   </select>
+
+   TIP: give every option a "value" so JavaScript can read it later:
+   <option value="all">All Categories</option>
+   <option value="soap">Handmade Soap</option>
+   <option value="low-high">Price: Low to High</option>
+
+2) THE CSS - .toolbar select (lines 106-111 above)
+
+   .toolbar select {
+       padding: 8px 12px;      <- space inside the box
+       border: 1px solid #ccc; <- thin gray border
+       border-radius: 4px;     <- rounded corners
+       background: #fff;       <- white background
+   }
+   Without this CSS the dropdown looks like plain unstyled browser UI.
+
+3) HOW TO ADD IT TO YOUR OWN product.html
+
+   Your file has two EMPTY divs right now:
+       <div class="catagory"></div>
+       <div class="sorting"></div>
+
+   Just put the <select> inside them:
+       <div class="catagory">
+           <select>
+               <option>All Categories</option>
+               <option>Handmade Soap</option>
+               <option>Gift Set</option>
+               <option>Bath &amp; Body</option>
+           </select>
+       </div>
+       <div class="sorting">
+           <select>
+               <option>Sort: Newest</option>
+               <option>Price: Low to High</option>
+               <option>Price: High to Low</option>
+           </select>
+       </div>
+
+   Then style them in style.css with the same rules as step 2,
+   or simply target:  .catagory select { ... }  /  .sorting select { ... }
+
+4) MAKING IT ACTUALLY FILTER/SORT (needs JavaScript)
+
+   Right now the dropdowns only LOOK selectable - picking an option
+   does nothing because this is static HTML. To make it real you need
+   a small script, for example:
+
+   <script>
+       const select = document.querySelector(".catagory select");
+       select.addEventListener("change", () => {
+           alert("User picked: " + select.value);
+           // later here: hide/show .product-card elements by category
+       });
+   </script>
+
+   Basic idea of real filtering:
+   - give each product card data-category="Handmade Soap"
+   - when user selects a category, loop all cards and set
+     card.style.display = "none" if category doesn't match.
+====================================================================
+-->
