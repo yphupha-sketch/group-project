@@ -1,11 +1,435 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Checkout | Calla Lily Luxury Beauty</title>
+
+    <link
+        rel="stylesheet"
+        href="./common.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="./checkout.css"
+    >
+
 </head>
+
+
 <body>
-    
+
+
+    <!-- =====================================================
+         NAVBAR
+         
+         React:
+         <Navbar />
+         ===================================================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            LUXURY BEAUTY
+        </div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Shop</a>
+            <a href="#">Brands</a>
+            <a href="#">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="#">Cart</a>
+        </div>
+
+    </header>
+
+
+    <main class="checkout-container">
+
+
+        <h1>Checkout</h1>
+
+
+        <!-- =================================================
+             CHECKOUT LAYOUT
+             ================================================= -->
+
+        <div class="checkout-layout">
+
+
+            <!-- =============================================
+                 CUSTOMER INFORMATION
+                 
+                 React:
+                 
+                 <ShippingForm />
+                 
+                 Eventually:
+                 
+                 const [formData, setFormData] = useState(...)
+                 ============================================= -->
+
+            <section class="checkout-form">
+
+                <h2>Shipping Information</h2>
+
+
+                <form>
+
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Your full name"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="08x-xxx-xxxx"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="address">
+                            Address
+                        </label>
+
+                        <textarea
+                            id="address"
+                            name="address"
+                            rows="3"
+                            placeholder="Your delivery address"
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="city">
+                                City
+                            </label>
+
+                            <input
+                                type="text"
+                                id="city"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="postcode">
+                                Postal Code
+                            </label>
+
+                            <input
+                                type="text"
+                                id="postcode"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         SHIPPING METHOD
+                         
+                         React:
+                         selectedShipping
+                         
+                         Example:
+                         
+                         const [shipping, setShipping] =
+                             useState("standard")
+                         ===================================== -->
+
+                    <h2>Shipping Method</h2>
+
+
+                    <label class="radio-option">
+
+                        <input
+                            type="radio"
+                            name="shipping"
+                            value="standard"
+                            checked
+                        >
+
+                        <span>
+                            Standard Delivery
+                            <small>
+                                3–5 business days — $3
+                            </small>
+                        </span>
+
+                    </label>
+
+
+                    <label class="radio-option">
+
+                        <input
+                            type="radio"
+                            name="shipping"
+                            value="express"
+                        >
+
+                        <span>
+                            Express Delivery
+                            <small>
+                                1–2 business days — $8
+                            </small>
+                        </span>
+
+                    </label>
+
+
+                    <!-- =====================================
+                         PAYMENT METHOD
+                         
+                         IMPORTANT:
+                         
+                         This prototype only shows the UI.
+                         
+                         Real payment information should NOT
+                         simply be stored in your database.
+                         
+                         Later you can integrate a payment
+                         provider.
+                         ===================================== -->
+
+                    <h2>Payment Method</h2>
+
+
+                    <label class="radio-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="card"
+                            checked
+                        >
+
+                        Credit / Debit Card
+
+                    </label>
+
+
+                    <label class="radio-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="bank"
+                        >
+
+                        Bank Transfer
+
+                    </label>
+
+
+                    <!-- =====================================
+                         ORDER NOTES
+                         ===================================== -->
+
+                    <div class="form-group">
+
+                        <label for="notes">
+                            Order Notes
+                        </label>
+
+                        <textarea
+                            id="notes"
+                            rows="4"
+                            placeholder="Optional instructions..."
+                        ></textarea>
+
+                    </div>
+
+
+                </form>
+
+            </section>
+
+
+
+            <!-- =============================================
+                 ORDER SUMMARY
+                 
+                 React:
+                 
+                 <OrderSummary />
+                 
+                 It can be reused between Cart and Checkout.
+                 ============================================= -->
+
+            <aside class="checkout-summary">
+
+                <h2>Your Order</h2>
+
+
+                <!-- React:
+                     
+                     cartItems.map(item => ...)
+                     -->
+
+                <div class="checkout-product">
+
+                    <span>
+                        Luxury Jasmine Soap × 2
+                    </span>
+
+                    <strong>
+                        $24.00
+                    </strong>
+
+                </div>
+
+
+                <div class="checkout-product">
+
+                    <span>
+                        Rose Clay Soap × 1
+                    </span>
+
+                    <strong>
+                        $10.00
+                    </strong>
+
+                </div>
+
+
+                <hr>
+
+
+                <!-- React:
+                     
+                     subtotal
+                     shipping
+                     discount
+                     total
+                     -->
+
+                <div class="summary-row">
+
+                    <span>Subtotal</span>
+
+                    <span>$34.00</span>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Shipping</span>
+
+                    <span>$3.00</span>
+
+                </div>
+
+
+                <div class="summary-row total">
+
+                    <span>Total</span>
+
+                    <strong>$37.00</strong>
+
+                </div>
+
+
+                <!-- =========================================
+                     PLACE ORDER
+                     
+                     React:
+                     
+                     onClick={handlePlaceOrder}
+                     
+                     Eventually:
+                     
+                     POST /api/orders
+                     ========================================= -->
+
+                <button
+                    type="button"
+                    class="place-order-button"
+                >
+                    Place Order
+                </button>
+
+
+                <p class="security-message">
+                    🔒 Your information is securely processed.
+                </p>
+
+            </aside>
+
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>
+            © 2026 Luxury Beauty
+        </p>
+
+    </footer>
+
+
 </body>
+
 </html>

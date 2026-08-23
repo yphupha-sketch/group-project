@@ -1,0 +1,231 @@
+/* =========================================================
+   CART PAGE
+   ========================================================= */
+
+.cart-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+
+/* =========================
+   PAGE HEADER
+   ========================= */
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    margin-bottom: 5px;
+}
+
+
+/* =========================
+   CART ITEMS
+   ========================= */
+
+.cart-items {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+
+/*
+    This represents one product.
+
+    React:
+    <CartItem />
+*/
+
+.cart-item {
+    display: grid;
+
+    grid-template-columns:
+        100px
+        1fr
+        120px
+        80px
+        80px;
+
+    gap: 20px;
+
+    align-items: center;
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid #eee;
+}
+
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+
+/* Product image */
+
+.cart-item img {
+    width: 100px;
+    height: 100px;
+
+    object-fit: cover;
+
+    border-radius: 6px;
+}
+
+
+/* Product information */
+
+.product-info h2 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.product-info p {
+    margin: 3px 0;
+}
+
+.brand {
+    color: #777;
+}
+
+
+/* =========================
+   QUANTITY CONTROL
+   ========================= */
+
+/*
+    React eventually:
+
+    <QuantityControl
+        quantity={item.quantity}
+        onIncrease={...}
+        onDecrease={...}
+    />
+*/
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-control button {
+    width: 30px;
+    height: 30px;
+
+    border: 1px solid #ccc;
+    background: white;
+
+    cursor: pointer;
+}
+
+.quantity-control span {
+    min-width: 20px;
+    text-align: center;
+}
+
+
+/* =========================
+   PRICE
+   ========================= */
+
+.item-price {
+    font-weight: bold;
+}
+
+
+/* =========================
+   REMOVE BUTTON
+   ========================= */
+
+.remove-button {
+    border: none;
+    background: none;
+
+    color: #b33;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   ORDER SUMMARY
+   ========================= */
+
+.cart-summary {
+    width: 350px;
+
+    margin: 30px 0 0 auto;
+
+    padding: 25px;
+
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+
+    margin: 15px 0;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 20px;
+
+    margin: 20px 0;
+}
+
+
+/* =========================
+   CHECKOUT BUTTON
+   ========================= */
+
+.checkout-button {
+    display: block;
+
+    padding: 14px;
+
+    text-align: center;
+
+    background: #222;
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 5px;
+}
+
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 700px) {
+
+    .cart-item {
+        grid-template-columns: 80px 1fr;
+    }
+
+    .cart-item img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .quantity-control,
+    .item-price,
+    .remove-button {
+        grid-column: 2;
+    }
+
+    .cart-summary {
+        width: auto;
+    }
+}
