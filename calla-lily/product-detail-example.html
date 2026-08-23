@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calla Lily - Product Detail</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+        }
+
+        .main-header {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .containertop {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+        }
+
+        .containertop a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        .logo {
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav a {
+            font-size: 16px;
+        }
+
+        .nav a:hover {
+            color: lightseagreen;
+        }
+
+        .containerbottom {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            padding: 10px 0 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .callalily {
+            font-size: 28px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        main {
+            background-color: #f7f7f7;
+            padding-bottom: 40px;
+        }
+
+        .breadcrumb {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 25px 0 0;
+            font-size: 14px;
+            color: #888;
+        }
+
+        .breadcrumb a {
+            text-decoration: none;
+            color: lightseagreen;
+        }
+
+        .breadcrumb a:hover {
+            color: #0e8a82;
+        }
+
+        .breadcrumb span {
+            margin: 0 8px;
+            color: #bbb;
+        }
+
+        .product-detail {
+            display: flex;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 25px 0 40px;
+        }
+
+        .product-image-large {
+            flex: 1;
+            background: #fff;
+            border: 1px solid #e3e3e3;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            min-height: 450px;
+        }
+
+        .product-image-large img {
+            max-width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+        }
+
+        .product-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .product-category {
+            font-size: 13px;
+            color: lightseagreen;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-name {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .product-price {
+            font-size: 26px;
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        .product-description {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .product-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-quantity label {
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .quantity-controls button {
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: #fff;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .quantity-controls button:hover {
+            background: #e0f7f5;
+            color: lightseagreen;
+        }
+
+        .quantity-controls input {
+            width: 50px;
+            height: 36px;
+            border: none;
+            border-left: 1px solid #ccc;
+            border-right: 1px solid #ccc;
+            text-align: center;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .btn-cart {
+            background-color: lightseagreen;
+            color: #fff;
+        }
+
+        .btn-cart:hover {
+            background-color: #0e8a82;
+        }
+
+        .btn-buy {
+            background-color: #fff;
+            color: lightseagreen;
+            border: 1px solid lightseagreen;
+        }
+
+        .btn-buy:hover {
+            background-color: #e0f7f5;
+        }
+
+        .product-details {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid #e3e3e3;
+            border-radius: 8px;
+            padding: 30px;
+        }
+
+        .product-details h3 {
+            font-size: 18px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e3e3e3;
+        }
+
+        .product-details p,
+        .product-details ul {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .product-details ul {
+            list-style: disc;
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .related-title {
+            text-align: center;
+            padding: 40px 0 20px;
+            font-size: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: #fff;
+            width: 250px;
+            border: 1px solid #e3e3e3;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-image {
+            height: 220px;
+            background-color: #f1f1f1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .product-info-card {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .product-category-card {
+            font-size: 12px;
+            color: lightseagreen;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-name-card {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .product-price-card {
+            font-size: 18px;
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        .product-buttons-card {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .btn-detail {
+            background-color: #fff;
+            color: lightseagreen;
+            border: 1px solid lightseagreen;
+        }
+
+        .btn-detail:hover {
+            background-color: #e0f7f5;
+        }
+
+        footer {
+            display: flex;
+            flex-direction: column;
+            background-color: #222;
+            color: whitesmoke;
+        }
+
+        .footer-link {
+            display: flex;
+            justify-content: space-around;
+            padding: 30px 40px;
+        }
+
+        .footer-link h4 {
+            margin-bottom: 10px;
+        }
+
+        .footer-link ul {
+            list-style: none;
+        }
+
+        .footer-link a {
+            text-decoration: none;
+            color: whitesmoke;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer-link a:hover {
+            color: lightseagreen;
+        }
+
+        .footer-link-center {
+            text-align: center;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-top: 1px solid #444;
+        }
+
+        .copyright {
+            font-size: 13px;
+        }
+
+        .social-links {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+
+        .social-links a {
+            text-decoration: none;
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .social-links a:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="containertop">
+            <div class="shipping1"><a class="shipping" href="#">th/en</a></div>
+            <div class="logo"><h1>LOGO</h1></div>
+            <div class="nav">
+                <a href="#" class="navlink1">&#128722;</a>
+                <a href="#" class="navlink2">user</a>
+                <a href="#" class="navlink3">about us</a>
+            </div>
+        </div>
+        <div class="containerbottom"><h1 class="callalily">calla lilly</h1></div>
+    </header>
+
+    <main>
+        <div class="breadcrumb">
+            <a href="#">Home</a><span>&gt;</span>
+            <a href="#">Products</a><span>&gt;</span>
+            <span>Calla Lily Gold Soap</span>
+        </div>
+
+        <div class="product-detail">
+            <div class="product-image-large">
+                <img src="img/calla-lily-gold-removebg-preview.png" alt="Calla Lily Gold Soap">
+            </div>
+            <div class="product-info">
+                <span class="product-category">Handmade Soap</span>
+                <h2 class="product-name">Calla Lily Gold Soap</h2>
+                <p class="product-price">&#3647;120</p>
+                <p class="product-description">
+                    A luxurious handmade soap infused with natural gold shimmer and the delicate
+                    fragrance of calla lily. Gently cleanses while leaving your skin soft,
+                    smooth and radiant.
+                </p>
+                <div class="product-quantity">
+                    <label for="quantity">Quantity</label>
+                    <div class="quantity-controls">
+                        <button type="button" id="minus">&#8722;</button>
+                        <input type="text" id="quantity" value="1" readonly>
+                        <button type="button" id="plus">&#43;</button>
+                    </div>
+                </div>
+                <div class="product-buttons">
+                    <a href="#" class="btn btn-cart">Add to Cart</a>
+                    <a href="#" class="btn btn-buy">Buy Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-details">
+            <h3>Product Details</h3>
+            <p>
+                Calla Lily Gold Soap is handcrafted in small batches using natural oils and
+                plant-based ingredients. Each bar is enriched with golden botanical extracts
+                for a touch of luxury in your everyday routine.
+            </p>
+            <ul>
+                <li>100% natural ingredients</li>
+                <li>Handmade in small batches</li>
+                <li>Gentle on all skin types</li>
+                <li>Net weight: 100g</li>
+            </ul>
+        </div>
+
+        <h3 class="related-title">Related Products</h3>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="img/callalily.jpg" alt="Calla Lily Soap">
+                </div>
+                <div class="product-info-card">
+                    <span class="product-category-card">Handmade Soap</span>
+                    <h3 class="product-name-card">Calla Lily Classic</h3>
+                    <p class="product-price-card">&#3647;90</p>
+                    <div class="product-buttons-card">
+                        <a href="#" class="btn btn-cart">Add to Cart</a>
+                        <a href="#" class="btn btn-detail">Detail</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="img/DAWN (1).png" alt="Dawn Soap">
+                </div>
+                <div class="product-info-card">
+                    <span class="product-category-card">Bath &amp; Body</span>
+                    <h3 class="product-name-card">Dawn Soap</h3>
+                    <p class="product-price-card">&#3647;150</p>
+                    <div class="product-buttons-card">
+                        <a href="#" class="btn btn-cart">Add to Cart</a>
+                        <a href="#" class="btn btn-detail">Detail</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/logo-calla-lily.jpg" alt="Calla Lily Gift Set">
+                </div>
+                <div class="product-info-card">
+                    <span class="product-category-card">Gift Set</span>
+                    <h3 class="product-name-card">Calla Lily Gift Set</h3>
+                    <p class="product-price-card">&#3647;350</p>
+                    <div class="product-buttons-card">
+                        <a href="#" class="btn btn-cart">Add to Cart</a>
+                        <a href="#" class="btn btn-detail">Detail</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-link">
+            <div class="footer-link-left">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">All Products</a></li>
+                    <li><a href="#">Handmade Soap</a></li>
+                    <li><a href="#">Gift Set</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                </ul>
+            </div>
+            <div class="footer-link-center">
+                <h4><a href="#">Calla Lily</a></h4>
+                <p><a href="#">Logo</a></p>
+            </div>
+            <div class="footer-link-right">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="copyright">&copy; 2026 Calla Lily Thailand</div>
+            <div class="social-network">
+                <ul class="social-links">
+                    <li><a href="https://www.facebook.com/" target="_blank">Facebook</a></li>
+                    <li><a href="https://www.instagram.com/" target="_blank">Instagram</a></li>
+                    <li><a href="https://www.linkedin.com/" target="_blank">LinkedIn</a></li>
+                    <li><a href="https://www.youtube.com/" target="_blank">YouTube</a></li>
+                    <li><a href="https://www.tiktok.com/" target="_blank">TikTok</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const plus = document.getElementById('plus');
+        const minus = document.getElementById('minus');
+        const quantity = document.getElementById('quantity');
+
+        plus.addEventListener('click', () => {
+            quantity.value = parseInt(quantity.value) + 1;
+        });
+
+        minus.addEventListener('click', () => {
+            const value = parseInt(quantity.value);
+            if (value > 1) {
+                quantity.value = value - 1;
+            }
+        });
+    </script>
+</body>
+</html>
