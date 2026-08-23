@@ -3,9 +3,306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>Calla Lily | Luxury Beauty</title>
+
+    <!-- Common styles used throughout the website -->
+    <link rel="stylesheet" href="./common.css">
+
+    <!-- Styles specific to the Cart page -->
+    <link rel="stylesheet" href="./cart.css">
 </head>
+
 <body>
-    
+
+    <!-- =====================================================
+         NAVBAR
+         
+         React conversion:
+         This will probably become:
+         
+         <Navbar />
+         
+         The same Navbar can be reused on Home, Products,
+         Cart, Checkout, etc.
+         ===================================================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            LUXURY BEAUTY
+        </div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Shop</a>
+            <a href="#">Brands</a>
+            <a href="#">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="#">Login</a>
+            <a href="cart.html">Cart (3)</a>
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN CART
+         
+         React conversion:
+         
+         <Cart />
+         
+         This page will eventually receive cart data from
+         React state or from the backend.
+         ===================================================== -->
+
+    <main class="cart-container">
+
+        <div class="page-header">
+
+            <h1>Your Shopping Cart</h1>
+
+            <!-- React:
+                 cartItems.length
+            -->
+            <p>3 items</p>
+
+        </div>
+
+
+        <!-- =================================================
+             CART ITEMS
+             
+             React conversion:
+             
+             <CartItem />
+             
+             Eventually this HTML should NOT be repeated
+             manually.
+             
+             React will use:
+             
+             cartItems.map(item => (
+                 <CartItem item={item} />
+             ))
+             ================================================= -->
+
+        <section class="cart-items">
+
+
+            <!-- ==============================
+                 CART ITEM 1
+                 ============================== -->
+
+            <article class="cart-item">
+
+                <img
+                    src="images/luxury-soap.jpg"
+                    alt="Luxury Jasmine Soap"
+                >
+
+                <div class="product-info">
+
+                    <h2>Luxury Jasmine Soap</h2>
+
+                    <p class="brand">
+                        Siam Cheerful
+                    </p>
+
+                    <p class="size">
+                        100g
+                    </p>
+
+                </div>
+
+
+                <!-- React:
+                     quantity would come from item.quantity
+                     
+                     Eventually these buttons will trigger:
+                     
+                     handleIncrease()
+                     handleDecrease()
+                -->
+
+                <div class="quantity-control">
+
+                    <button type="button">
+                        −
+                    </button>
+
+                    <span>2</span>
+
+                    <button type="button">
+                        +
+                    </button>
+
+                </div>
+
+
+                <!-- React:
+                     
+                     item.price * item.quantity
+                     
+                     would be calculated dynamically.
+                     -->
+
+                <div class="item-price">
+                    $24.00
+                </div>
+
+
+                <!-- React:
+                     
+                     onClick={() => removeItem(item.id)}
+                     
+                     -->
+
+                <button
+                    class="remove-button"
+                    type="button"
+                >
+                    Remove
+                </button>
+
+            </article>
+
+
+            <!-- ==============================
+                 CART ITEM 2
+                 ============================== -->
+
+            <article class="cart-item">
+
+                <img
+                    src="images/rose-soap.jpg"
+                    alt="Rose Clay Soap"
+                >
+
+                <div class="product-info">
+
+                    <h2>Rose Clay Soap</h2>
+
+                    <p class="brand">
+                        Siam Cheerful
+                    </p>
+
+                    <p class="size">
+                        100g
+                    </p>
+
+                </div>
+
+                <div class="quantity-control">
+
+                    <button type="button">
+                        −
+                    </button>
+
+                    <span>1</span>
+
+                    <button type="button">
+                        +
+                    </button>
+
+                </div>
+
+                <div class="item-price">
+                    $10.00
+                </div>
+
+                <button
+                    class="remove-button"
+                    type="button"
+                >
+                    Remove
+                </button>
+
+            </article>
+
+
+        </section>
+
+
+        <!-- =================================================
+             CART SUMMARY
+             
+             React conversion:
+             
+             <OrderSummary />
+             
+             This could receive:
+             
+             subtotal
+             shipping
+             discount
+             total
+             ================================================= -->
+
+        <aside class="cart-summary">
+
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>$34.00</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span>$3.00</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Discount</span>
+                <span>$0.00</span>
+            </div>
+
+            <hr>
+
+            <div class="summary-total">
+                <span>Total</span>
+                <strong>$37.00</strong>
+            </div>
+
+
+            <!-- React:
+                 
+                 onClick={() => navigate("/checkout")}
+                 
+                 or use React Router <Link>.
+                 -->
+
+            <a
+                href="checkout.html"
+                class="checkout-button"
+            >
+                Proceed to Checkout
+            </a>
+
+        </aside>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+         
+         React conversion:
+         
+         <Footer />
+         ===================================================== -->
+
+    <footer class="footer">
+
+        <p>
+            © 2026 Luxury Beauty
+        </p>
+
+    </footer>
+
 </body>
 </html>
