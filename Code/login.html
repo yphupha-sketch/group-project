@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">Calla Lily</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html" class="cart-icon">🛒 <span class="cart-badge" id="cartBadge" style="display:none">0</span></a>
+    </nav>
+  </nav>
+
+  <div class="container">
+    <div class="auth-container" id="loginSection">
+      <h2>Login</h2>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required>
+        </div>
+        <div class="forgot-link"><a href="#">Forgot password?</a></div>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+      </form>
+      <div class="auth-link">
+        Don't have an account? <a href="#" onclick="showRegister()">Register</a>
+      </div>
+    </div>
+
+    <div class="auth-container hidden" id="registerSection">
+      <h2>Register</h2>
+      <form onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="regName" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="regEmail" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="regPassword" placeholder="Enter your password" required>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" id="regConfirm" placeholder="Confirm your password" required>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="regPhone" placeholder="08X-XXXXXXX" required>
+        </div>
+        <div class="form-group">
+          <label>Address</label>
+          <textarea id="regAddress" rows="2" placeholder="Enter your address" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Register</button>
+      </form>
+      <div class="auth-link">
+        Already have an account? <a href="#" onclick="showLogin()">Login</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div>&copy; 2026 Soap Store. All rights reserved.</div>
+      <div class="footer-social">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">Line</a>
+      </div>
+    </div>
+  </footer>
+
+  
+</body>
+</html>
